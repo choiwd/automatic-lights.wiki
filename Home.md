@@ -12,13 +12,19 @@ O Arduino tem como inputs: 2 detetores de infravermelhos (analógico) e 1 sensor
 
 Para detetar a entrada de saída de pessoas na sala dois pares de detetor/emissor de infravermelho são colocados um a seguir ao outro. Quando se deteta alguém a passar no 2º par (a leitura vinda do detetor fica a baixo de um certo threshold) a seguir à deteção no 1º par, sabemos que uma pessoa está a entrar. Se a ordem de deteção for a contrária sabemos que uma pessoa está a sair. Se existir uma deteção num dos pares que não seja seguida, num período de 4s, por uma deteção no outro par, é considerado que não houve ninguém a sair ou entrar. 
 
+Para monitorizar a luminosidade da sala utiliza-se o sensor de luz, sendo que se a leitura deste passar abaixo de um certo threshold, existe demasiada luminosidade dentro da sala, e vice-versa. Devido a questões experimentais existe um debounce que tem de ser realizado da leitura vinda do sensor. Isto é, o Arduino só reconhece uma variação de um estado para o outro se o sensor permanecer num determinado estado por 0,5s.
+
+
+
 ## **Raspberry Pi**
 
 ## **Android**
 
-Android app basic:
-The app consists of 2 basic activities:
-- Login
-- MainActivity
+A App consiste em duas atividades básicas:
 
-The entry point is the Login page, where the user is supposed to write his name and the server IP address. When the "submit" button is pressed, this activity stores this information in global variables that are accessed by a ViewModel to create our gRPC service. Then it launches the MainActivity which is where all interactions with the system occurs.
+ * Login
+ * MainActivity
+
+O entry point é a página de Login, em que o utilizador deve escrever o seu nome e inserir o endereço IP do servidor localizado no Raspberry Pi. Quando o botão "Submit!" é carregado, a atividade Login guarda essa informação em variáveis globais que são acedidas por uma ViewModel para inicializar o nosso gRPC service. Em seguida, ele executa a MainActivity, que é onde todas as interações com o sistema ocorrem.
+
+Este projeto foi baseado no exemplo gRPC-Kotlin disponível no site do gRPC. O ficheiro .proto que define o nosso serviço gRPC localiza-se na pasta \AndroidApp\protos e código principal na pasta \AndroidApp\android. As demais pastas são necessárias para o build do gRPC service.
